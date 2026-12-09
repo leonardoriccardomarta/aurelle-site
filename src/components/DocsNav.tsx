@@ -5,9 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 export type NavItem = { id: string; number: string | null; title: string; text: string };
 
 /**
- * Sticky documentation sidebar: a quick search over every section, and a table of contents with scroll-spy.
- * The scroll-spy reads section positions on scroll (throttled with requestAnimationFrame), which also handles the last
- * section correctly when it is too short to ever reach the trigger line.
+ * Sticky documentation sidebar: instant search across every section and a scroll-spy table of contents.
  */
 export default function DocsNav({ items }: { items: NavItem[] }) {
   const [active, setActive] = useState(items[0].id);
@@ -15,7 +13,6 @@ export default function DocsNav({ items }: { items: NavItem[] }) {
 
   useEffect(() => {
     let frame = 0;
-
     const update = () => {
       frame = 0;
       const trigger = window.innerHeight * 0.3;
@@ -75,7 +72,7 @@ export default function DocsNav({ items }: { items: NavItem[] }) {
     <div>
       <div role="search">
         <label htmlFor="docs-search" className="eyebrow block">
-          Search
+          Search documentation
         </label>
         <input
           id="docs-search"
@@ -85,10 +82,10 @@ export default function DocsNav({ items }: { items: NavItem[] }) {
           onKeyDown={(event) => {
             if (event.key === "Escape") setQuery("");
           }}
-          placeholder="Search the documentation"
+          placeholder="Metafields, color schemes, INCI…"
           autoComplete="off"
           spellCheck={false}
-          className="mt-2 h-11 w-full border border-foreground bg-transparent px-3 text-[0.9375rem] placeholder:text-muted"
+          className="mt-2 h-11 w-full rounded-[4px] border border-line bg-background px-3 text-[0.9375rem] placeholder:text-muted transition-colors hover:border-muted focus-visible:border-accent"
         />
       </div>
 
@@ -103,9 +100,9 @@ export default function DocsNav({ items }: { items: NavItem[] }) {
                   <a
                     href={`#${item.id}`}
                     onClick={() => setQuery("")}
-                    className="block py-3 hover:opacity-60"
+                    className="block py-3 transition-colors hover:text-accent"
                   >
-                    <span className="block text-[0.9375rem] font-semibold">{item.title}</span>
+                    <span className="block text-[0.9375rem] font-medium">{item.title}</span>
                     <span className="mt-1 block text-[0.8125rem] leading-6 text-muted">{snippet}</span>
                   </a>
                 </li>
@@ -124,16 +121,18 @@ export default function DocsNav({ items }: { items: NavItem[] }) {
                   <a
                     href={`#${item.id}`}
                     aria-current={isActive ? "location" : undefined}
-                    className={`-ml-px flex min-h-9 items-center gap-3 border-l py-1 pl-4 text-[0.9375rem] leading-snug transition-colors ${
+                    className={`-ml-px flex min-h-9 items-center gap-3 border-l py-1 pl-4 text-[0.875rem] leading-snug transition-colors ${
                       isActive
-                        ? "border-foreground font-semibold text-foreground"
+                        ? "border-accent font-medium text-foreground"
                         : "border-transparent text-muted hover:text-foreground"
                     }`}
                   >
                     {item.number ? (
-                      <span className="w-5 text-[0.6875rem] font-semibold tracking-[0.12em]">{item.number}</span>
+                      <span className="w-5 shrink-0 font-mono text-[0.6875rem] tabular-nums tracking-[0.08em]">
+                        {item.number}
+                      </span>
                     ) : (
-                      <span className="w-5" aria-hidden="true" />
+                      <span className="w-5 shrink-0" aria-hidden="true" />
                     )}
                     {item.title}
                   </a>

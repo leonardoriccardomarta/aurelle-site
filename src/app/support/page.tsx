@@ -171,9 +171,14 @@ export default function SupportPage() {
       <section className="border-t border-foreground pt-12 md:pt-16">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <p className="max-w-md font-heading text-[1.75rem] leading-snug">Most questions are answered in the documentation.</p>
-          <Link href="/docs" className="btn btn--quiet">
-            Read the documentation
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/docs" className="btn btn--quiet">
+              Read the documentation
+            </Link>
+            <Link href="/privacy" className="link inline-flex min-h-11 items-center text-[0.9375rem]">
+              Privacy &amp; Policy
+            </Link>
+          </div>
         </div>
       </section>
     </div>

@@ -2,16 +2,13 @@
 
 ## 1.0.0
 
-Initial public release.
+Initial public release of **Mirel** for Shopify Online Store 2.0.
 
-- Mirel style (white, cool grey and pastel blue, technical sans-serif), plus an alternative homepage layout.
-- Neutral, complete default homepage, footer and sample journal posts.
-- Collection filters with active-filter chips, quick add, and product swatches, low-stock warning, trust badges and cross-sell on product pages.
-- Cart drawer and cart page with free shipping progress, product suggestions, applied discounts, order note, tax note and accelerated checkout buttons on the cart page.
-- Mega menu, instant-search overlay, country and language selector.
-- Section library: hero, autoplay video, featured collection, collection list, image with text, icon benefits, logo list, testimonials, image comparison, shoppable image, FAQ, journal, promo countdown, newsletter.
-- Featured product and Custom Liquid sections, and a Custom Liquid block in the product page and in most sections.
-- Product page: native swatches, selling plan selector, Shop Pay Installments, pickup availability, gift card recipient, tax note and unit prices.
-- Header account component, Follow on Shop button, filters and sorting on search results.
-- Complete JSON-LD structured data.
-- All customer account, password, gift card, blog, article and contact templates.
+- Single curated **Mirel** preset with four coordinated WCAG AA color schemes: **Avorio** (`#FAF9F5`), **Sabbia** (`#F2EFE9`), **Salvia** (`#3D5A4C`) and **Antracite** (`#161615`).
+- Editorial typography pairing (**Playfair Display**, **Inter** and monospace tabular indices), consistent `4px` corner radius and measured `cubic-bezier(0.22, 1, 0.36, 1)` motion with `prefers-reduced-motion` support.
+- Signature interactive skincare sections: **Match by skin goal** (`skin-goal-matcher`), **Inside the formulas** (`ingredient-spotlight`), **Layer from light to rich** (`texture-layering`), **Routine steps** (`routine-steps`) and **Before / After comparison** (`before-after-slider`).
+- Editorial Product Page (PDP) with unified **Ingredients (INCI)** and **Application & routine** accordions (metafields + clean fallbacks), **Formula highlights**, gallery without redundant thumbnails, and instant native `<dialog>` lightbox zoom.
+- Editorial product cards with circular variant swatches, secondary hover image, metadata display and quick add.
+- Slide-over cart drawer and cart page with free-shipping progress bar, complementary/collection upsell, discount summary, order notes, unit prices, selling plans and accelerated checkout on the cart page.
+- Full-width mega menu with promo blocks, instant-search overlay, native Search & Discovery collection/search filters, Shopify Markets localization and Editorial Journal with automatic sample-to-live transition.
+- Complete customer account, password, gift card, About, FAQ, contact, blog and article templates plus full JSON-LD structured data.

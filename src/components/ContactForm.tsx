@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { LIMITS, TOPICS, validateContact, type ContactFields, type FieldErrors } from "@/lib/contact";
 
@@ -151,8 +152,8 @@ export default function ContactForm({ email }: { email: string }) {
       </div>
 
       {status === "error" ? (
-        <div ref={result} tabIndex={-1} role="alert" id="contact-problem" className="border-l-2 border-[#8f3a3a] py-1 pl-4 outline-none">
-          <p className="text-[#8f3a3a]">{problem}</p>
+        <div ref={result} tabIndex={-1} role="alert" id="contact-problem" className="rounded-[4px] border border-[#9B2C2C]/35 bg-[#9B2C2C]/5 p-4 outline-none">
+          <p className="text-[#9B2C2C]">{problem}</p>
           <p className="mt-1 text-muted">
             You can also write to us at{" "}
             <a className="link" href={`mailto:${email}`}>
@@ -167,7 +168,7 @@ export default function ContactForm({ email }: { email: string }) {
         <button type="submit" className="btn" disabled={status === "sending"} aria-disabled={status === "sending"}>
           {status === "sending" ? "Sending..." : "Send message"}
         </button>
-        <p className="max-w-xs text-[0.8125rem] text-muted">We use your details only to answer your message.</p>
+        <p className="max-w-xs text-[0.8125rem] text-muted">We use your details only to answer your message. See our <Link href="/privacy" className="link">Privacy &amp; Policy</Link>.</p>
       </div>
     </form>
   );

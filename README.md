@@ -3,14 +3,15 @@
 Landing page, documentation and support for the **Mirel** Shopify theme (Aurelle Studio).
 Next.js (App Router) · TypeScript · Tailwind CSS. Every page is prerendered as static HTML, with no demo-store links.
 
-The art direction of the site: cream and black, Cormorant Garamond headings, Assistant body,
-hairline borders, sharp corners, generous whitespace.
+The art direction of the site mirrors Mirel: Avorio (`#FAF9F5`), Sabbia (`#F2EFE9`), Salvia (`#3D5A4C`),
+and Antracite (`#161615`), Playfair Display headings, Inter UI, IBM Plex Mono technical indices, hairline borders and 4px corners.
 
 | Route      | What it is                                                                                 |
 | ---------- | ------------------------------------------------------------------------------------------ |
 | `/`        | Editorial landing: the theme, what is included, the Mirel style, links to docs / support |
 | `/docs`    | Full documentation, sticky sidebar, scroll-spy, search, changelog at the bottom            |
-| `/support` | Email, hours, response time, what is and is not covered, FAQ                               |
+| `/support` | Email, hours, response time, contact form, support scope, FAQ                              |
+| `/privacy` | Theme Partner privacy policy, zero-tracking theme note, licensing & support terms          |
 
 ## Develop
 

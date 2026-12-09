@@ -1,32 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Assistant, Cormorant_Garamond } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { site } from "@/config/site";
 
-// The two typefaces of the site (Cormorant Garamond for headings, Assistant for text). Self-hosted by next/font: no request to Google at runtime.
-const cormorant = Cormorant_Garamond({
+// Mirel type system: Playfair Display for editorial headings, Inter for UI and body prose, IBM Plex Mono for volumes,
+// steps, metafield keys and tabular data. Self-hosted by next/font so no request hits Google at runtime.
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-playfair",
   display: "swap",
 });
 
-const assistant = Assistant({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-assistant",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 const description =
-  "Mirel is a clean, precise Shopify theme for skincare brands. Complete on install, in the Mirel style, fully editable.";
+  "Mirel is an editorial Shopify Online Store 2.0 theme for luxury skincare and cosmetic brands. Built with four coordinated color schemes, interactive routine and ingredient sections, and clean merchant fallbacks.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Mirel: a Shopify theme for skincare and beauty",
+    default: "Mirel: an editorial Shopify theme for skincare and beauty",
     template: "%s | Mirel",
   },
   description,
@@ -34,19 +43,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "Mirel: a Shopify theme for skincare and beauty",
+    title: "Mirel: an editorial Shopify theme for skincare and beauty",
     description,
   },
   twitter: { card: "summary", title: "Mirel", description },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf8f4",
+  themeColor: "#FAF9F5",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${assistant.variable}`}>
+    <html lang="en" className={`${playfair.variable} ${inter.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="skip-link">
           Skip to content
