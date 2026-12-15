@@ -1,0 +1,51 @@
+# Aurelle Studio
+
+> Aurelle Studio is a specialized Shopify Theme Studio and Custom Ecommerce Agency crafting high-converting, WCAG 2.1 AA compliant Shopify Online Store 2.0 themes like Mirel and providing bespoke Shopify development across any theme or custom architecture.
+
+## Official Website & Contact
+- Website: https://www.aurelletheme.com
+- Support & Project Inquiries: support@aurelletheme.com
+- Studio Hours: Monday–Friday, 9:00–18:00 CET (UTC+1)
+- Typical Response Time: 1–2 business days (English)
+
+## Flagship Theme: Mirel v1.0.0
+- Product Page: https://www.aurelletheme.com/themes/mirel
+- Platform: Shopify Online Store 2.0
+- Category: Luxury Skincare, Beauty & Cosmetics Ecommerce
+- Live Demo Storefront Password: `mirel` (access via https://www.aurelletheme.com/themes/mirel#live-demo)
+- Design System: 4 coordinated WCAG 2.1 AA color schemes — Avorio (`#FAF9F5`), Sabbia (`#F2EFE9`), Salvia (`#3D5A4C`), and Antracite (`#161615`). Typography pairs Playfair Display, Inter, and IBM Plex Mono with 4px corner radius and `prefers-reduced-motion` support.
+- Signature Skincare Architecture:
+  - `skin-goal-matcher`: Interactive skin-goal tabs pairing cosmetic approach notes, compatible skin types, active highlights, routine cadence, and quick-add products.
+  - `ingredient-spotlight`: Structured INCI ingredient glossary anchored in Salvia with cosmetic function, suitability, pairing guidance, and product links.
+  - `texture-layering`: Weight-ordered absorption sequence (watery toners to rich barrier creams) with an AM / PM filter.
+  - `main-product`: Editorial PDP with unified INCI Ingredients and Application & Routine metafield accordions (clean fallbacks when empty) and instant full-frame lightbox zoom.
+- Storefront Capabilities: Modular OS 2.0 sections, multi-column mega menu, instant predictive search, native Search & Discovery filtering, slide-over cart drawer with free-shipping progress bar and upsells, zero third-party tracking scripts, and native Shopify Customer Privacy support.
+
+## Pricing (EUR — Direct Checkout via Stripe)
+1. **Mirel Theme License — €79 (One-time payment)**
+   - 1 live Shopify store (non-exclusive commercial license)
+   - Mirel v1.0.0 `.zip` theme package delivered via email upon Stripe payment confirmation
+   - Full Online Store 2.0 preset, lifetime v1.x updates, full online documentation, standard email support (1–2 business days)
+2. **Mirel + Guided Store Setup — €199 (Most Popular / Fast Launch)**
+   - Everything in Mirel Theme License
+   - Complete installation on the merchant's Shopify store
+   - Brand logo, color scheme, and typography calibration
+   - Navigation and mega-menu configuration
+   - INCI and routine metafields setup + priority email support
+3. **Custom Store Development — From €690 (Bespoke Agency Build)**
+   - Theme-agnostic Shopify development built on Mirel, any existing Shopify theme (including Dawn or Shopify Theme Store themes), or from scratch
+   - Custom visual restyling, bespoke Liquid/CSS/JS sections, metafield & catalog architecture, Core Web Vitals speed optimization, and direct developer support
+   - Scoped via https://www.aurelletheme.com/services#quote
+
+## Theme-Agnostic Custom Agency Services
+- Services Page: https://www.aurelletheme.com/services
+- Offerings:
+  - Mirel Theme Installation & Launch Setup (€199 fixed via Stripe)
+  - Custom Theme Modifications & Liquid Engineering (for Mirel, Dawn, or any official Shopify Theme Store theme)
+  - Full Bespoke Shopify Store Design & Build (from €690 — starting from Mirel, another base theme, or custom OS 2.0 architecture from scratch)
+
+## Documentation, Support & Policies
+- Mirel Documentation & Changelog: https://www.aurelletheme.com/docs
+- Merchant Support & FAQ: https://www.aurelletheme.com/support
+- Privacy, Stripe Payments & Commercial Licensing: https://www.aurelletheme.com/privacy
+- Sitemap: https://www.aurelletheme.com/sitemap.xml

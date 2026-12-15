@@ -5,8 +5,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { site } from "@/config/site";
 
-// Mirel type system: Playfair Display for editorial headings, Inter for UI and body prose, IBM Plex Mono for volumes,
-// steps, metafield keys and tabular data. Self-hosted by next/font so no request hits Google at runtime.
+// Editorial type system: Playfair Display for headings, Inter for UI and prose, IBM Plex Mono for indices,
+// pricing metadata, and technical specs. Self-hosted via next/font.
 const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -30,23 +30,27 @@ const mono = IBM_Plex_Mono({
 });
 
 const description =
-  "Mirel is an editorial Shopify Online Store 2.0 theme for luxury skincare and cosmetic brands. Built with four coordinated color schemes, interactive routine and ingredient sections, and clean merchant fallbacks.";
+  "Aurelle Studio is a boutique Shopify Theme Studio and Custom Ecommerce Agency crafting high-converting, WCAG 2.1 AA compliant Online Store 2.0 themes like Mirel and bespoke Shopify storefronts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Mirel: an editorial Shopify theme for skincare and beauty",
-    template: "%s | Mirel",
+    default: "Aurelle Studio — Shopify Theme Studio & Custom Ecommerce Agency",
+    template: "%s | Aurelle Studio",
   },
   description,
   applicationName: site.name,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: "Mirel: an editorial Shopify theme for skincare and beauty",
+    title: "Aurelle Studio — Shopify Theme Studio & Custom Ecommerce Agency",
     description,
   },
-  twitter: { card: "summary", title: "Mirel", description },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aurelle Studio — Shopify Theme Studio & Custom Ecommerce Agency",
+    description,
+  },
 };
 
 export const viewport: Viewport = {

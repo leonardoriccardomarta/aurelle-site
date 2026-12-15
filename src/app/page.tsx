@@ -1,102 +1,114 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import demoHeroImg from "@/assets/images/mirel_demo_hero_1797357060199.jpg";
+import CopyPasswordButton from "@/components/CopyPasswordButton";
+import { DEMO_STORE_PASSWORD, DEMO_STORE_URL, site } from "@/config/site";
 import { sectionCount, support } from "@/lib/content";
-import { colorSchemes, themeStyle } from "@/lib/presets";
-import { site } from "@/config/site";
+import { getStudioGraphJsonLd } from "@/lib/jsonld";
+import { colorSchemes } from "@/lib/presets";
 
-const signatureSections = [
+export const metadata: Metadata = {
+  title: "Aurelle Studio — Shopify Theme Studio & Custom Ecommerce Agency",
+  description:
+    "Aurelle Studio builds high-converting, WCAG 2.1 AA compliant Shopify Online Store 2.0 themes like Mirel and provides bespoke Shopify development across any theme or custom architecture.",
+  alternates: { canonical: "/" },
+};
+
+const studioSpecs = [
+  ["Specialization", "Shopify Online Store 2.0"],
+  ["Flagship theme", `${site.theme} v${site.version} (€${site.pricing.license})`],
+  ["Guided setup", `Fixed €${site.pricing.setup} launch`],
+  ["Custom builds", `From €${site.pricing.customFrom} (any theme)`],
+  ["Accessibility", "WCAG 2.1 AA verified"],
+  ["Tracking footprint", "Zero third-party scripts"],
+];
+
+const agencyPreview = [
   {
     index: "01",
-    handle: "skin-goal-matcher",
-    title: "Match by skin goal",
-    text: "Interactive skin-goal tabs pairing cosmetic approach notes, compatible skin types, key active highlights and routine cadence with up to three linked products, tabular pricing and quick add.",
+    price: `€${site.pricing.setup} fixed`,
+    title: "Mirel Theme Installation & Launch Setup",
+    text: "Complete store installation, brand logo, color scheme and typography calibration, mega-menu navigation, and INCI / routine metafields configured for a fast launch.",
+    href: "/services#offerings",
+    cta: "View setup scope",
   },
   {
     index: "02",
-    handle: "ingredient-spotlight",
-    title: "Inside the formulas",
-    text: "A structured ingredient glossary anchored in Salvia with INCI nomenclature, cosmetic function, skin-type suitability, pairing guidance and direct product links.",
+    price: "Scoped per milestone",
+    title: "Custom Theme Modifications & Liquid Engineering",
+    text: "Targeted Online Store 2.0 sections, metafield architecture, PDP interactions, and speed optimization on Mirel, Dawn, or any official Shopify Theme Store theme.",
+    href: "/services#offerings",
+    cta: "Explore engineering",
   },
   {
     index: "03",
-    handle: "texture-layering",
-    title: "Layer from light to rich",
-    text: "Step-by-step texture weight and absorption sequence ordered from watery toners to rich barrier creams and daily veils, complete with an AM / PM routine filter.",
+    price: `From €${site.pricing.customFrom}`,
+    title: "Full Bespoke Shopify Store Design & Build",
+    text: "End-to-end editorial design and custom Shopify storefront engineering — starting from Mirel, another base theme, or built cleanly from scratch.",
+    href: "/services#quote",
+    cta: "Request custom quote",
+  },
+];
+
+const standards = [
+  {
+    index: "01",
+    title: "Performance & Core Web Vitals",
+    text: "Minimal client-side JavaScript, zero bloated app dependencies, native responsive media loading, and crisp layout stability across desktop and mobile.",
+  },
+  {
+    index: "02",
+    title: "Native Online Store 2.0 Architecture",
+    text: "Modular JSON templates, merchant-editable sections and blocks, native Search & Discovery filtering, and clean metafield fallbacks with zero empty gaps.",
+  },
+  {
+    index: "03",
+    title: "Clean, Maintainable Liquid",
+    text: "Semantic HTML, scoped CSS custom properties, disciplined design tokens, and documented codebases your internal team can update with confidence.",
   },
   {
     index: "04",
-    handle: "main-product",
-    title: "Editorial PDP & instant lightbox",
-    text: "Unified typography across Ingredients (INCI) and Application & routine accordions with automatic metafield fallbacks, clean gallery navigation without redundant thumbnails, and instant full-frame lightbox zoom.",
+    title: "Zero Tracking & WCAG 2.1 AA",
+    text: "No hidden analytics beacons or third-party trackers. Verified contrast ratios, keyboard-operable drawers and dialogs, and full reduced-motion support.",
   },
-];
-
-const included = [
-  {
-    title: "Skincare-first homepage",
-    text: `Built from ${sectionCount} modular Online Store 2.0 sections including skin-goal matching, ingredient spotlight, texture layering, before/after texture comparison, collections, editorial journal and FAQ.`,
-  },
-  {
-    title: "Editorial navigation & search",
-    text: "Multi-column mega menu with promo blocks, instant-search overlay for products, collections and articles, Shopify customer accounts, and Markets country/language selection.",
-  },
-  {
-    title: "Collections & product cards",
-    text: "Native Search & Discovery filters with active-filter chips, circular variant swatches, secondary hover photography, metadata lines and optional quick add.",
-  },
-  {
-    title: "Cart drawer & upsell",
-    text: "Slide-over drawer with live free-shipping threshold bar, complementary or collection upsells, applied discount summary, order notes, unit prices and accelerated checkout on the cart page.",
-  },
-  {
-    title: "Graceful merchant fallbacks",
-    text: "Every metafield block and optional media slot degrades cleanly when empty — zero broken labels, empty gaps or forced placeholder copy on live storefronts.",
-  },
-  {
-    title: "Accessibility & compliance",
-    text: "WCAG 2.1 AA contrast across all four color schemes, keyboard-operable drawers and dialogs, reduced-motion compliance, JSON-LD structured data and native Shopify cookie privacy support.",
-  },
-];
-
-const spec = [
-  ["Platform", "Shopify Online Store 2.0"],
-  ["Version", site.version],
-  ["Preset", themeStyle.name],
-  ["Color schemes", "4 coordinated (WCAG AA)"],
-  ["Sections", String(sectionCount)],
-  ["Corner radius", "4px · circular swatches"],
 ];
 
 export default function HomePage() {
+  const studioJsonLd = getStudioGraphJsonLd();
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: studioJsonLd }} />
+
       {/* ------------------------------------------------------------------------------------------ hero */}
-      <section className="page-width pb-[var(--section)] pt-12 md:pt-20" aria-labelledby="hero-title">
+      <section className="page-width pb-[var(--section)] pt-12 md:pt-20" aria-labelledby="studio-hero-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
-            <p className="eyebrow">Shopify Online Store 2.0 &middot; Skincare &amp; Beauty</p>
+            <p className="eyebrow">Shopify Theme Studio &amp; Custom Ecommerce Agency</p>
             <h1
-              id="hero-title"
-              className="mt-5 max-w-[15ch] text-[clamp(2.5rem,1.4rem+4.5vw,5.25rem)] leading-[1.04]"
+              id="studio-hero-title"
+              className="mt-5 max-w-[16ch] text-[clamp(2.5rem,1.4rem+4.5vw,5.15rem)] leading-[1.04]"
             >
-              Editorial restraint for <em className="italic">skincare</em> brands.
+              Editorial Shopify themes and <em className="italic">bespoke</em> storefronts.
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-              Mirel is an editorial laboratory theme for Shopify Online Store 2.0. It pairs four WCAG AA color schemes,
-              Playfair Display and Inter typography, and interactive skincare sections with clean merchant fallbacks on
-              every template.
+            <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+              Aurelle Studio crafts high-converting, WCAG 2.1 AA compliant Shopify Online Store 2.0 themes like{" "}
+              <strong className="font-medium text-foreground">Mirel</strong> and engineers bespoke Shopify storefronts
+              across Mirel, any existing Shopify theme, or custom ground-up architectures.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href="/docs" className="btn">
-                Read the documentation
+              <Link href="/themes/mirel" className="btn">
+                Explore Mirel v{site.version}
               </Link>
-              <Link href="/support" className="link inline-flex min-h-11 items-center text-[0.9375rem]">
-                Contact Theme Partner support
+              <Link href="/services" className="link inline-flex min-h-11 items-center text-[0.9375rem]">
+                Custom Shopify services &rarr;
               </Link>
             </div>
           </div>
 
           <dl className="self-end border-b border-line lg:col-span-4">
-            {spec.map(([term, value]) => (
+            {studioSpecs.map(([term, value]) => (
               <div key={term} className="flex items-baseline justify-between gap-6 border-t border-line py-3">
                 <dt className="eyebrow">{term}</dt>
                 <dd className="text-right font-mono text-[0.8125rem] tabular-nums text-foreground">{value}</dd>
@@ -106,153 +118,199 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------------------------------------ design system & 4 color schemes */}
-      <section className="border-t border-line bg-surface" aria-labelledby="system-title">
+      {/* ------------------------------------------------------------------------------------------ featured theme: Mirel */}
+      <section className="border-t border-line bg-surface" aria-labelledby="featured-theme-title">
         <div className="page-width section">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-            <p className="eyebrow lg:col-span-3">01 &mdash; Design system</p>
+            <p className="eyebrow lg:col-span-3">01 &mdash; Flagship Theme</p>
             <div className="lg:col-span-9">
-              <h2 id="system-title" className="max-w-[24ch] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-[1.14]">
-                One curated preset. Four coordinated color schemes.
+              <h2
+                id="featured-theme-title"
+                className="max-w-[22ch] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-[1.14]"
+              >
+                Mirel v{site.version}: editorial restraint for skincare &amp; beauty brands.
               </h2>
               <p className="mt-5 max-w-2xl text-muted">
-                Every section alternates smoothly across Avorio, Sabbia, Salvia and Antracite with verified WCAG AA
-                contrast, Playfair Display headings, Inter UI prose, monospace technical indices, 4px corners and
-                measured <code className="font-mono text-[0.875em]">cubic-bezier(0.22, 1, 0.36, 1)</code> transitions.
+                Built natively for Shopify Online Store 2.0 with {sectionCount} modular sections, four WCAG AA color
+                schemes, interactive skin-goal matching, INCI ingredient glossaries, weight-ordered texture layering,
+                and an instant full-frame product lightbox.
               </p>
             </div>
           </div>
 
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-label="Mirel four coordinated color schemes">
-            {colorSchemes.map((scheme) => (
-              <li
-                key={scheme.id}
-                className="flex flex-col justify-between rounded-[4px] border p-6"
-                style={{
-                  backgroundColor: scheme.background,
-                  borderColor: scheme.border,
-                  color: scheme.text,
-                }}
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em]" style={{ color: scheme.muted }}>
-                      {scheme.id}
-                    </span>
-                    <span className="font-mono text-[0.6875rem] tabular-nums" style={{ color: scheme.muted }}>
-                      {scheme.background}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 text-2xl leading-tight" style={{ color: scheme.text }}>
-                    {scheme.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed" style={{ color: scheme.muted }}>
-                    {scheme.role}
-                  </p>
-                </div>
+          <div className="mt-10 grid overflow-hidden rounded-[4px] border border-line bg-background lg:grid-cols-12">
+            <div className="relative min-h-[280px] bg-surface lg:col-span-6 lg:min-h-[420px]">
+              <Image
+                src={demoHeroImg}
+                alt="Editorial skincare storefront showcase for the Mirel Shopify Online Store 2.0 theme"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
+            </div>
 
-                <div className="mt-6 border-t pt-4" style={{ borderColor: scheme.border }}>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[0.6875rem] tabular-nums">
-                    <span style={{ color: scheme.muted }}>Accent</span>
-                    <span className="inline-flex items-center gap-2">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+                  <div>
+                    <p className="eyebrow">Mirel &middot; Version {site.version}</p>
+                    <p className="mt-1 font-heading text-2xl text-foreground">
+                      License €{site.pricing.license} &middot; Guided Setup €{site.pricing.setup}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5" aria-label="Four coordinated color schemes">
+                    {colorSchemes.map((scheme) => (
                       <span
-                        className="inline-block h-3 w-3 rounded-full border"
-                        style={{ backgroundColor: scheme.accent, borderColor: scheme.border }}
-                        aria-hidden="true"
+                        key={scheme.id}
+                        title={`${scheme.name} (${scheme.background})`}
+                        className="h-5 w-5 rounded-full border border-line"
+                        style={{ backgroundColor: scheme.background }}
                       />
-                      <span>{scheme.accent}</span>
-                    </span>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[0.6875rem] tabular-nums">
-                    <span style={{ color: scheme.muted }}>Surface</span>
-                    <span>{scheme.surface}</span>
+                    ))}
                   </div>
                 </div>
-              </li>
-            ))}
-          </ul>
 
-          <div className="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-3">
-            <div>
-              <p className="eyebrow">Typography</p>
-              <p className="mt-2 text-[0.9375rem] text-foreground">{themeStyle.typefaces}</p>
-            </div>
-            <div>
-              <p className="eyebrow">Geometry</p>
-              <p className="mt-2 text-[0.9375rem] text-foreground">{themeStyle.radius}</p>
-            </div>
-            <div>
-              <p className="eyebrow">Motion</p>
-              <p className="mt-2 text-[0.9375rem] text-foreground">
-                Restrained easing with full <code className="font-mono text-[0.875em]">prefers-reduced-motion</code> support
-              </p>
+                <ul className="mt-6 space-y-3 text-[0.9375rem] text-muted">
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.65em] h-px w-3 shrink-0 bg-accent" />
+                    <span>
+                      Direct commercial license via Stripe in EUR with lifetime v1.x updates and complete merchant
+                      documentation.
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.65em] h-px w-3 shrink-0 bg-accent" />
+                    <span>
+                      Four interactive skincare sections: <code className="font-mono text-[0.85em]">skin-goal-matcher</code>,{" "}
+                      <code className="font-mono text-[0.85em]">ingredient-spotlight</code>,{" "}
+                      <code className="font-mono text-[0.85em]">texture-layering</code>, and editorial PDP lightbox.
+                    </span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.65em] h-px w-3 shrink-0 bg-accent" />
+                    <span>
+                      Clean metafield fallbacks across every template — zero broken sections or mandatory third-party
+                      apps.
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Quick-access Live Demo & Product CTA */}
+              <div className="mt-8 border-t border-line pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="eyebrow">
+                    Live Demo Password:{" "}
+                    <code className="font-mono text-xs lowercase tracking-normal text-foreground">
+                      {DEMO_STORE_PASSWORD}
+                    </code>
+                  </p>
+                  <a
+                    href={DEMO_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link font-mono text-xs uppercase tracking-[0.12em] text-foreground"
+                  >
+                    Launch Live Demo &rarr;
+                  </a>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Link href="/themes/mirel" className="btn">
+                    Explore Mirel &amp; Pricing
+                  </Link>
+                  <CopyPasswordButton password={DEMO_STORE_PASSWORD} variant="quiet" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------------------------------------ signature skincare sections */}
-      <section id="sections" className="border-t border-line" aria-labelledby="sections-title">
+      {/* ------------------------------------------------------------------------------------------ custom agency services preview */}
+      <section className="border-t border-line" aria-labelledby="services-preview-title">
+        <div className="page-width section">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-4">
+              <p className="eyebrow">02 &mdash; Custom Agency Services</p>
+              <h2
+                id="services-preview-title"
+                className="mt-4 text-[clamp(1.625rem,1.2rem+1.5vw,2.375rem)] leading-[1.16]"
+              >
+                Theme-agnostic Shopify engineering for growing brands.
+              </h2>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">
+                We build bespoke stores starting from <strong className="font-medium text-foreground">Mirel</strong>,
+                customize <strong className="font-medium text-foreground">any existing Shopify theme</strong>{" "}
+                (including Dawn or official Shopify Theme Store themes), or engineer custom Online Store 2.0 storefronts
+                from scratch.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Link href="/services" className="btn btn--quiet">
+                  Explore Agency Services
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <ul className="divide-y divide-line border-y border-line">
+                {agencyPreview.map((item) => (
+                  <li key={item.index} className="grid gap-4 py-7 sm:grid-cols-12 sm:items-start sm:gap-6">
+                    <div className="sm:col-span-3">
+                      <p className="eyebrow tabular-nums">{item.index}</p>
+                      <p className="mt-1 font-mono text-xs tabular-nums text-foreground">{item.price}</p>
+                    </div>
+                    <div className="sm:col-span-9">
+                      <h3 className="text-[1.375rem] leading-snug">{item.title}</h3>
+                      <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-muted">{item.text}</p>
+                      <Link
+                        href={item.href}
+                        className="link mt-4 inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-[0.12em] text-foreground"
+                      >
+                        {item.cta} &rarr;
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------------------------------------ studio standards */}
+      <section className="border-t border-line bg-surface" aria-labelledby="standards-title">
         <div className="page-width section grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
-            <p className="eyebrow">02 &mdash; Signature architecture</p>
-            <h2 id="sections-title" className="mt-4 text-[clamp(1.625rem,1.2rem+1.5vw,2.375rem)] leading-[1.16]">
-              Purpose-built sections for skincare and cosmetic routines
+            <p className="eyebrow">03 &mdash; Studio Standards</p>
+            <h2 id="standards-title" className="mt-4 text-[clamp(1.625rem,1.2rem+1.5vw,2.375rem)] leading-[1.16]">
+              Engineered for longevity, speed, and editorial calm.
             </h2>
             <p className="mt-4 text-[0.9375rem] text-muted">
-              Every interactive module is native Online Store 2.0 with merchant-configurable blocks and clean neutral
-              fallbacks — no required apps or unverified cosmetic claims.
+              Whether you buy a ready-to-launch theme license or commission a custom build, every repository adheres to
+              the same strict architecture baseline.
             </p>
           </div>
 
-          <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
-            {signatureSections.map((item) => (
-              <li
-                key={item.handle}
-                className="flex flex-col justify-between rounded-[4px] border border-line bg-background p-6"
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="eyebrow tabular-nums">{item.index}</span>
-                    <code className="font-mono text-[0.75rem] text-muted">{item.handle}</code>
-                  </div>
-                  <h3 className="mt-4 text-[1.375rem] leading-snug">{item.title}</h3>
-                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------------------------------ included */}
-      <section className="border-t border-line bg-surface" aria-labelledby="included-title">
-        <div className="page-width section grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-3">
-            <p className="eyebrow">03 &mdash; Complete storefront</p>
-            <h2 id="included-title" className="mt-4 text-[clamp(1.5rem,1.1rem+1.5vw,2.25rem)]">
-              Everything a skincare store needs
-            </h2>
-          </div>
-
-          <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-9">
-            {included.map((item, index) => (
-              <li key={item.title} className="border-t border-line pt-6">
-                <p className="eyebrow tabular-nums">{String(index + 1).padStart(2, "0")}</p>
+          <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+            {standards.map((item) => (
+              <li key={item.index} className="border-t border-line pt-6">
+                <p className="eyebrow tabular-nums">{item.index}</p>
                 <h3 className="mt-3">{item.title}</h3>
-                <p className="mt-3 max-w-md text-[0.9375rem] text-muted">{item.text}</p>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{item.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------------------------------------ merchant resources */}
-      <section className="border-t border-line" aria-labelledby="access-title">
+      {/* ------------------------------------------------------------------------------------------ studio directory */}
+      <section className="border-t border-line" aria-labelledby="studio-resources-title">
         <div className="page-width section">
-          <p className="eyebrow">04 &mdash; Merchant resources</p>
-          <h2 id="access-title" className="mt-4 text-[clamp(1.75rem,1.1rem+2vw,2.75rem)] leading-[1.16]">
-            Documentation, support and policies
+          <p className="eyebrow">04 &mdash; Next Steps</p>
+          <h2 id="studio-resources-title" className="mt-4 text-[clamp(1.75rem,1.1rem+2vw,2.75rem)] leading-[1.16]">
+            Documentation, support, and custom quotes
           </h2>
 
           <div className="mt-10 grid border-t border-foreground md:grid-cols-3">
@@ -261,9 +319,9 @@ export default function HomePage() {
               className="group flex min-h-52 flex-col justify-between border-b border-line py-8 transition-colors hover:text-accent md:border-r md:pr-8"
             >
               <span>
-                <span className="eyebrow">Documentation</span>
+                <span className="eyebrow">Mirel Documentation</span>
                 <span className="mt-3 block font-heading text-[1.5rem] leading-snug text-foreground group-hover:text-accent">
-                  Color schemes, metafields and interactive sections, step by step.
+                  Color schemes, INCI metafields, and interactive sections, step by step.
                 </span>
               </span>
               <span className="mt-8 font-mono text-xs uppercase tracking-[0.12em]">
@@ -276,9 +334,9 @@ export default function HomePage() {
               className="group flex min-h-52 flex-col justify-between border-b border-line py-8 transition-colors hover:text-accent md:border-r md:px-8"
             >
               <span>
-                <span className="eyebrow">Support</span>
+                <span className="eyebrow">Direct Support</span>
                 <span className="mt-3 block font-heading text-[1.5rem] leading-snug text-foreground group-hover:text-accent">
-                  Direct Theme Partner assistance. {support.hours}.
+                  Human theme assistance. {support.hours}.
                 </span>
               </span>
               <span className="mt-8 font-mono text-xs uppercase tracking-[0.12em]">
@@ -287,17 +345,17 @@ export default function HomePage() {
             </Link>
 
             <Link
-              href="/privacy"
+              href="/services#quote"
               className="group flex min-h-52 flex-col justify-between border-b border-line py-8 transition-colors hover:text-accent md:pl-8"
             >
               <span>
-                <span className="eyebrow">Privacy &amp; Policy</span>
+                <span className="eyebrow">Custom Agency</span>
                 <span className="mt-3 block font-heading text-[1.5rem] leading-snug text-foreground group-hover:text-accent">
-                  Zero-tracking theme architecture, merchant privacy and licensing terms.
+                  Need a custom build on Mirel, Dawn, or from scratch? Scope your store with us.
                 </span>
               </span>
               <span className="mt-8 font-mono text-xs uppercase tracking-[0.12em]">
-                Read policy <span aria-hidden="true">&rarr;</span>
+                Request custom quote <span aria-hidden="true">&rarr;</span>
               </span>
             </Link>
           </div>
