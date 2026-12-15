@@ -12,19 +12,18 @@
 - Product Page: https://www.aurelletheme.com/themes/mirel
 - Platform: Shopify Online Store 2.0
 - Category: Luxury Skincare, Beauty & Cosmetics Ecommerce
-- Live Demo Storefront Password: `mirel` (access via https://www.aurelletheme.com/themes/mirel#live-demo)
+- Live Demo Storefront Password: `mirel` (preview & launch at https://www.aurelletheme.com/themes/mirel#live-demo)
 - Design System: 4 coordinated WCAG 2.1 AA color schemes — Avorio (`#FAF9F5`), Sabbia (`#F2EFE9`), Salvia (`#3D5A4C`), and Antracite (`#161615`). Typography pairs Playfair Display, Inter, and IBM Plex Mono with 4px corner radius and `prefers-reduced-motion` support.
 - Signature Skincare Architecture:
   - `skin-goal-matcher`: Interactive skin-goal tabs pairing cosmetic approach notes, compatible skin types, active highlights, routine cadence, and quick-add products.
   - `ingredient-spotlight`: Structured INCI ingredient glossary anchored in Salvia with cosmetic function, suitability, pairing guidance, and product links.
   - `texture-layering`: Weight-ordered absorption sequence (watery toners to rich barrier creams) with an AM / PM filter.
   - `main-product`: Editorial PDP with unified INCI Ingredients and Application & Routine metafield accordions (clean fallbacks when empty) and instant full-frame lightbox zoom.
-- Storefront Capabilities: Modular OS 2.0 sections, multi-column mega menu, instant predictive search, native Search & Discovery filtering, slide-over cart drawer with free-shipping progress bar and upsells, zero third-party tracking scripts, and native Shopify Customer Privacy support.
 
-## Pricing (EUR — Direct Checkout via Stripe)
+## Pricing (EUR — Automated Stripe Checkout & Digital Fulfillment)
 1. **Mirel Theme License — €79 (One-time payment)**
    - 1 live Shopify store (non-exclusive commercial license)
-   - Mirel v1.0.0 `.zip` theme package delivered via email upon Stripe payment confirmation
+   - Automated email confirmation + Mirel v1.0.0 `.zip` download link upon Stripe payment confirmation
    - Full Online Store 2.0 preset, lifetime v1.x updates, full online documentation, standard email support (1–2 business days)
 2. **Mirel + Guided Store Setup — €199 (Most Popular / Fast Launch)**
    - Everything in Mirel Theme License
@@ -43,6 +42,12 @@
   - Mirel Theme Installation & Launch Setup (€199 fixed via Stripe)
   - Custom Theme Modifications & Liquid Engineering (for Mirel, Dawn, or any official Shopify Theme Store theme)
   - Full Bespoke Shopify Store Design & Build (from €690 — starting from Mirel, another base theme, or custom OS 2.0 architecture from scratch)
+
+## Editorial Journal (Shopify Skincare & Performance Guides)
+- Journal Index: https://www.aurelletheme.com/journal
+- How to Display INCI Ingredient Lists on Shopify Online Store 2.0 (Without Apps): https://www.aurelletheme.com/journal/shopify-inci-metafields-guide
+- WCAG 2.1 AA Contrast & Speed for Editorial Skincare Stores: https://www.aurelletheme.com/journal/wcag-accessibility-luxury-skincare-shopify
+- Theme License vs. Guided Setup vs. Custom Build on Shopify: https://www.aurelletheme.com/journal/custom-shopify-theme-vs-preset-skincare
 
 ## Documentation, Support & Policies
 - Mirel Documentation & Changelog: https://www.aurelletheme.com/docs

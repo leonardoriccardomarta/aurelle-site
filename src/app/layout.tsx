@@ -32,6 +32,13 @@ const mono = IBM_Plex_Mono({
 const description =
   "Aurelle Studio is a boutique Shopify Theme Studio and Custom Ecommerce Agency crafting high-converting, WCAG 2.1 AA compliant Online Store 2.0 themes like Mirel and bespoke Shopify storefronts.";
 
+const ogImage = {
+  url: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2__eb626d88.png",
+  width: 1600,
+  height: 1200,
+  alt: "Aurelle Studio — Mirel Editorial Shopify Online Store 2.0 Theme for Skincare & Beauty",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -45,11 +52,13 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Aurelle Studio — Shopify Theme Studio & Custom Ecommerce Agency",
     description,
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aurelle Studio — Shopify Theme Studio & Custom Ecommerce Agency",
     description,
+    images: [ogImage.url],
   },
 };
 

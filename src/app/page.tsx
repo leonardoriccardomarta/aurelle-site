@@ -137,7 +137,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid overflow-hidden rounded-[4px] border border-line bg-background lg:grid-cols-12">
+          <div className="mt-10 grid items-center overflow-hidden rounded-[4px] border border-line bg-background lg:grid-cols-12">
             <div className="flex flex-col border-b border-line bg-surface/50 lg:col-span-6 lg:border-b-0 lg:border-r">
               <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
@@ -151,7 +151,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/themes/mirel#live-demo"
-                className="group relative block flex-1 overflow-hidden bg-surface"
+                className="block overflow-hidden bg-surface"
                 aria-label="Inspect Mirel desktop and mobile live demo previews"
               >
                 <Image
@@ -159,8 +159,8 @@ export default function HomePage() {
                   alt="Real desktop storefront capture of the Mirel Shopify Online Store 2.0 theme showing the Salvia announcement bar, editorial hero, and bestsellers"
                   width={1600}
                   height={1200}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="block h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                  unoptimized
+                  className="block aspect-[4/3] h-auto w-full"
                   priority
                 />
               </Link>

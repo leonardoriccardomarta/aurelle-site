@@ -207,3 +207,48 @@ export function getFaqJsonLd(items: { question: string; answer: string }[]) {
     })),
   });
 }
+
+export function getJournalArticleJsonLd(article: {
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  category: string;
+}) {
+  const url = `${site.url}/journal/${article.slug}`;
+  return serializeJsonLd({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: article.title,
+        description: article.description,
+        datePublished: article.publishedAt,
+        dateModified: article.publishedAt,
+        articleSection: article.category,
+        url,
+        mainEntityOfPage: url,
+        image: `${site.url}/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2__eb626d88.png`,
+        author: {
+          "@type": "Organization",
+          name: site.name,
+          url: site.url,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: site.name,
+          url: site.url,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site.name, item: site.url },
+          { "@type": "ListItem", position: 2, name: "Journal", item: `${site.url}/journal` },
+          { "@type": "ListItem", position: 3, name: article.title, item: url },
+        ],
+      },
+    ],
+  });
+}
+

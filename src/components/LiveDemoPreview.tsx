@@ -12,6 +12,7 @@ type ShotSpec = {
   src: string;
   width: number;
   height: number;
+  frameClass: string;
   alt: string;
 };
 
@@ -32,12 +33,14 @@ const screens: ScreenConfig[] = [
       src: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2__eb626d88.png",
       width: 1600,
       height: 1200,
+      frameClass: "w-full max-w-[960px]",
       alt: "Mirel Shopify theme desktop homepage featuring Salvia announcement bar, navigation header, editorial hero banner, and bestsellers grid",
     },
     mobile: {
       src: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello3__3ef215d9.png",
       width: 750,
       height: 1334,
+      frameClass: "w-full max-w-[375px]",
       alt: "Mirel Shopify theme mobile homepage featuring editorial hero and bottom navigation bar",
     },
   },
@@ -49,12 +52,14 @@ const screens: ScreenConfig[] = [
       src: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2___1__64e63e06.png",
       width: 1600,
       height: 1200,
+      frameClass: "w-full max-w-[960px]",
       alt: "Mirel desktop screenshot of the Match by skin goal section showing Texture and Pores paired formulas with quick add buttons",
     },
     mobile: {
       src: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_iPhone_16_Pro_Max__7616b241.png",
       width: 1320,
       height: 2868,
+      frameClass: "w-full max-w-[440px]",
       alt: "Mirel mobile screenshot of the Match by skin goal section showing Barrier and Hydration paired formulas",
     },
   },
@@ -66,12 +71,14 @@ const screens: ScreenConfig[] = [
       src: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2___2__2dc880f9.png",
       width: 1600,
       height: 1200,
+      frameClass: "w-full max-w-[960px]",
       alt: "Mirel desktop screenshot of the Inside the formulas Salvia ingredient spotlight section showing Hyaluronic Acid details",
     },
     mobile: {
       src: "/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_iPhone_16_Pro_Max___2__39573b32.png",
       width: 1320,
       height: 2868,
+      frameClass: "w-full max-w-[440px]",
       alt: "Mirel mobile screenshot of the Inside the formulas Salvia ingredient spotlight section showing Niacinamide details",
     },
   },
@@ -169,12 +176,10 @@ export default function LiveDemoPreview() {
         </div>
       </div>
 
-      {/* Real Screenshot Browser / Mobile Frame */}
+      {/* Real Screenshot Browser / Mobile Frame (served lossless at native resolution) */}
       <div className="bg-surface/60 p-4 sm:p-8">
         <div
-          className={`mx-auto overflow-hidden rounded-[4px] border border-line bg-background transition-all duration-200 ${
-            isMobile ? "max-w-[360px]" : "w-full max-w-[1060px]"
-          }`}
+          className={`mx-auto overflow-hidden rounded-[4px] border border-line bg-background ${activeShot.frameClass}`}
         >
           {/* Browser Chrome */}
           <div className="flex items-center justify-between gap-4 border-b border-line bg-surface px-4 py-2.5">
@@ -186,21 +191,21 @@ export default function LiveDemoPreview() {
             <p className="truncate font-mono text-[0.75rem] text-muted">
               {DEMO_STORE_URL.replace(/^https?:\/\//, "")}
             </p>
-            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
+            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted tabular-nums">
               {isMobile ? "Mobile" : "Desktop"}
             </span>
           </div>
 
-          {/* Real Theme Capture */}
-          <div className="group relative overflow-hidden bg-surface">
+          {/* Native Lossless PNG Capture */}
+          <div className="bg-surface">
             <Image
               key={`${activeScreen.id}-${viewport}`}
               src={activeShot.src}
               alt={activeShot.alt}
               width={activeShot.width}
               height={activeShot.height}
-              sizes={isMobile ? "360px" : "(max-width: 1120px) 100vw, 1060px"}
-              className="block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.015]"
+              unoptimized
+              className="block h-auto w-full"
               priority={screenId === "hero" && viewport === "desktop"}
             />
           </div>

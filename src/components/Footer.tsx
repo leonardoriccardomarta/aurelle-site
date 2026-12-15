@@ -10,6 +10,7 @@ const studioLinks = [
 ];
 
 const resourceLinks = [
+  { href: "/journal", label: "Editorial Journal" },
   { href: "/docs", label: "Mirel Documentation" },
   { href: "/docs#changelog", label: "Theme Changelog" },
   { href: "/support", label: "Merchant Support" },

@@ -8,9 +8,9 @@ import { site } from "@/config/site";
 const navLinks = [
   { href: "/themes/mirel", label: "Themes" },
   { href: "/services", label: "Services" },
+  { href: "/journal", label: "Journal" },
   { href: "/docs", label: "Docs" },
   { href: "/support", label: "Support" },
-  { href: "/privacy", label: "Privacy" },
 ];
 
 export default function Header() {
