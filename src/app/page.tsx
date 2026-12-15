@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import demoHeroImg from "@/assets/images/mirel_demo_hero_1797357060199.jpg";
 import CopyPasswordButton from "@/components/CopyPasswordButton";
 import { DEMO_STORE_PASSWORD, DEMO_STORE_URL, site } from "@/config/site";
 import { sectionCount, support } from "@/lib/content";
@@ -139,15 +138,32 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid overflow-hidden rounded-[4px] border border-line bg-background lg:grid-cols-12">
-            <div className="relative min-h-[280px] bg-surface lg:col-span-6 lg:min-h-[420px]">
-              <Image
-                src={demoHeroImg}
-                alt="Editorial skincare storefront showcase for the Mirel Shopify Online Store 2.0 theme"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
+            <div className="flex flex-col border-b border-line bg-surface/50 lg:col-span-6 lg:border-b-0 lg:border-r">
+              <div className="flex items-center justify-between border-b border-line bg-surface px-4 py-2.5">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full border border-line bg-background" />
+                  <span className="h-2.5 w-2.5 rounded-full border border-line bg-background" />
+                  <span className="h-2.5 w-2.5 rounded-full border border-line bg-background" />
+                </div>
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
+                  Mirel v{site.version} &middot; Live Capture
+                </span>
+              </div>
+              <Link
+                href="/themes/mirel#live-demo"
+                className="group relative block flex-1 overflow-hidden bg-surface"
+                aria-label="Inspect Mirel desktop and mobile live demo previews"
+              >
+                <Image
+                  src="/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2__eb626d88.png"
+                  alt="Real desktop storefront capture of the Mirel Shopify Online Store 2.0 theme showing the Salvia announcement bar, editorial hero, and bestsellers"
+                  width={1600}
+                  height={1200}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="block h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                  priority
+                />
+              </Link>
             </div>
 
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
