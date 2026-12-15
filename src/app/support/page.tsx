@@ -29,8 +29,8 @@ export default function SupportPage() {
 
       {/* Breadcrumbs & Quick Links */}
       <div className="border-b border-line bg-surface/60">
-        <div className="page-width flex flex-wrap items-center justify-between gap-4 py-3 text-xs">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[0.75rem] text-muted">
+        <div className="page-width flex flex-col gap-2 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[0.75rem] text-muted">
             <Link href="/" className="hover:text-foreground">
               {site.name}
             </Link>
@@ -42,14 +42,14 @@ export default function SupportPage() {
             <span className="text-foreground">Support</span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
-            <Link href="/themes/mirel#live-demo" className="hover:text-foreground">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-5 overflow-x-auto font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
+            <Link href="/themes/mirel#live-demo" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Live Demo ({DEMO_STORE_PASSWORD})
             </Link>
-            <Link href="/docs" className="hover:text-foreground">
+            <Link href="/docs" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Documentation
             </Link>
-            <Link href="/services" className="hover:text-foreground">
+            <Link href="/services" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Custom Services
             </Link>
           </div>

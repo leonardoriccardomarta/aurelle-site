@@ -95,10 +95,10 @@ export default function LiveDemoPreview() {
   return (
     <div className="rounded-[4px] border border-line bg-background">
       {/* Password & Launch Banner */}
-      <div className="flex flex-col gap-5 border-b border-line bg-surface px-5 py-5 sm:px-7 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 border-b border-line bg-surface px-4 py-4 sm:px-7 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-1">
           <p className="eyebrow">Live Shopify Storefront Preview</p>
-          <p className="text-sm text-foreground">
+          <p className="text-sm leading-relaxed text-foreground">
             Shopify development stores require a storefront password. Enter{" "}
             <code className="rounded-[4px] border border-line bg-background px-2 py-0.5 font-mono text-[0.875rem] font-medium text-foreground">
               {DEMO_STORE_PASSWORD}
@@ -107,13 +107,13 @@ export default function LiveDemoPreview() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <CopyPasswordButton password={DEMO_STORE_PASSWORD} variant="quiet" />
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+          <CopyPasswordButton password={DEMO_STORE_PASSWORD} variant="quiet" className="w-full sm:w-auto" />
           <a
             href={DEMO_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn whitespace-nowrap"
+            className="btn w-full sm:w-auto"
           >
             Launch Live Demo Store &rarr;
           </a>
@@ -121,8 +121,12 @@ export default function LiveDemoPreview() {
       </div>
 
       {/* Interactive Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-3.5 sm:px-7">
-        <div className="flex flex-wrap items-center gap-1" role="tablist" aria-label="Mirel storefront screenshots">
+      <div className="flex flex-col gap-3 border-b border-line px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-7 sm:py-3.5">
+        <div
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-0.5 sm:pb-0"
+          role="tablist"
+          aria-label="Mirel storefront screenshots"
+        >
           {screens.map((item) => {
             const selected = screenId === item.id;
             return (
@@ -132,7 +136,7 @@ export default function LiveDemoPreview() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setScreenId(item.id)}
-                className={`min-h-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3.5 py-2 text-xs font-medium tracking-[0.04em] transition-colors ${
+                className={`min-h-11 shrink-0 cursor-pointer whitespace-nowrap rounded-[4px] px-3.5 py-2 text-xs font-medium tracking-[0.04em] transition-colors ${
                   selected
                     ? "bg-accent text-on-accent"
                     : "text-muted hover:bg-surface hover:text-foreground"
@@ -145,7 +149,7 @@ export default function LiveDemoPreview() {
         </div>
 
         <div
-          className="flex items-center gap-1 rounded-[4px] border border-line bg-surface p-1"
+          className="grid grid-cols-2 items-center gap-1 rounded-[4px] border border-line bg-surface p-1 sm:flex sm:w-auto"
           role="group"
           aria-label="Preview viewport"
         >
@@ -153,7 +157,7 @@ export default function LiveDemoPreview() {
             type="button"
             aria-pressed={viewport === "desktop"}
             onClick={() => setViewport("desktop")}
-            className={`min-h-9 cursor-pointer whitespace-nowrap rounded-[3px] px-3 text-xs font-medium transition-colors ${
+            className={`min-h-10 cursor-pointer whitespace-nowrap rounded-[3px] px-3.5 text-xs font-medium transition-colors ${
               viewport === "desktop"
                 ? "bg-background text-foreground shadow-xs"
                 : "text-muted hover:text-foreground"
@@ -165,7 +169,7 @@ export default function LiveDemoPreview() {
             type="button"
             aria-pressed={viewport === "mobile"}
             onClick={() => setViewport("mobile")}
-            className={`min-h-9 cursor-pointer whitespace-nowrap rounded-[3px] px-3 text-xs font-medium transition-colors ${
+            className={`min-h-10 cursor-pointer whitespace-nowrap rounded-[3px] px-3.5 text-xs font-medium transition-colors ${
               viewport === "mobile"
                 ? "bg-background text-foreground shadow-xs"
                 : "text-muted hover:text-foreground"
@@ -177,7 +181,7 @@ export default function LiveDemoPreview() {
       </div>
 
       {/* Real Screenshot Browser / Mobile Frame (served lossless at native resolution) */}
-      <div className="bg-surface/60 p-4 sm:p-8">
+      <div className="bg-surface/60 p-3 sm:p-8">
         <div
           className={`mx-auto overflow-hidden rounded-[4px] border border-line bg-background ${activeShot.frameClass}`}
         >

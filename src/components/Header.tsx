@@ -78,9 +78,9 @@ export default function Header() {
           aria-label="Mobile navigation"
           className="border-t border-line bg-background md:hidden"
         >
-          <div className="page-width py-4">
+          <div className="page-width py-3">
             <ul className="divide-y divide-line">
-              {navLinks.map((link) => {
+              {[...navLinks, { href: "/privacy", label: "Privacy & Licensing" }].map((link) => {
                 const active = isActive(link.href);
                 return (
                   <li key={link.href}>
@@ -88,7 +88,7 @@ export default function Header() {
                       href={link.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMenuOpen(false)}
-                      className={`flex min-h-11 items-center justify-between text-[0.9375rem] ${
+                      className={`flex min-h-12 items-center justify-between text-[0.9375rem] ${
                         active ? "font-medium text-accent" : "text-foreground"
                       }`}
                     >
@@ -101,13 +101,20 @@ export default function Header() {
                 );
               })}
             </ul>
-            <div className="mt-4 border-t border-line pt-4">
+            <div className="mt-4 grid gap-2.5 border-t border-line pt-4 pb-2">
               <Link
                 href="/services#quote"
                 onClick={() => setMenuOpen(false)}
                 className="btn w-full"
               >
                 Request Custom Quote
+              </Link>
+              <Link
+                href="/themes/mirel#live-demo"
+                onClick={() => setMenuOpen(false)}
+                className="btn btn--quiet w-full"
+              >
+                Preview Mirel Demo
               </Link>
             </div>
           </div>

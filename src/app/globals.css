@@ -147,7 +147,7 @@
     width: 100%;
     max-width: var(--page-width);
     margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-inline: max(var(--gutter), env(safe-area-inset-left));
   }
 
   .section {
@@ -169,13 +169,23 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Mirel primary button: Salvia fill, 4px radius, uppercase 0.08em tracking, 44px touch target */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    max-width: 100%;
     min-height: 2.75rem;
-    padding: 0.6875rem 1.5rem;
+    padding: 0.6875rem 1.25rem;
     border: 1px solid var(--accent);
     border-radius: var(--radius);
     background: var(--accent);
@@ -184,17 +194,36 @@
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.08em;
-    line-height: 1.2;
+    line-height: 1.25;
+    text-align: center;
     text-decoration: none;
     text-transform: uppercase;
     white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease),
-      color var(--duration) var(--ease);
+      color var(--duration) var(--ease), transform 0.14s var(--ease);
+  }
+
+  @media (min-width: 640px) {
+    .btn {
+      padding: 0.6875rem 1.5rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .btn {
+      white-space: normal;
+      padding-inline: 1rem;
+    }
   }
 
   .btn:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
+  }
+
+  .btn:active {
+    transform: translateY(0.5px);
   }
 
   .btn--quiet {

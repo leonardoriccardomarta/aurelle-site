@@ -114,8 +114,8 @@ export default function ServicesPage() {
 
       {/* ------------------------------------------------------------------------------------------ breadcrumb */}
       <div className="border-b border-line bg-surface/60">
-        <div className="page-width flex flex-wrap items-center justify-between gap-4 py-3 text-xs">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[0.75rem] text-muted">
+        <div className="page-width flex flex-col gap-2 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[0.75rem] text-muted">
             <Link href="/" className="hover:text-foreground">
               {site.name}
             </Link>
@@ -123,14 +123,14 @@ export default function ServicesPage() {
             <span className="text-foreground">Custom Services</span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
-            <a href="#offerings" className="hover:text-foreground">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-5 overflow-x-auto font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
+            <a href="#offerings" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Offerings
             </a>
-            <a href="#quote" className="hover:text-foreground">
+            <a href="#quote" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Request Quote
             </a>
-            <Link href="/themes/mirel" className="hover:text-foreground">
+            <Link href="/themes/mirel" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Mirel Theme
             </Link>
           </div>
@@ -138,27 +138,27 @@ export default function ServicesPage() {
       </div>
 
       {/* ------------------------------------------------------------------------------------------ hero */}
-      <section className="page-width pb-[var(--section)] pt-12 md:pt-16" aria-labelledby="services-hero-title">
+      <section className="page-width pb-[var(--section)] pt-10 md:pt-16" aria-labelledby="services-hero-title">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow">Aurelle Studio &middot; Custom Shopify Development</p>
             <h1
               id="services-hero-title"
-              className="mt-5 max-w-[16ch] text-[clamp(2.5rem,1.4rem+4.5vw,5rem)] leading-[1.04]"
+              className="mt-5 max-w-[16ch] text-[clamp(2.35rem,1.4rem+4.5vw,5rem)] leading-[1.04]"
             >
               Bespoke Shopify engineering, on <em className="italic">any</em> theme.
             </h1>
-            <p className="mt-7 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:mt-7 md:text-lg">
               Our agency development services are completely theme-agnostic. We build custom stores starting from{" "}
               <strong className="font-medium text-foreground">Mirel</strong>, extend{" "}
               <strong className="font-medium text-foreground">any existing Shopify theme</strong> (including Dawn and
               official Shopify Theme Store themes), or architect bespoke Online Store 2.0 storefronts from scratch.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#quote" className="btn">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <a href="#quote" className="btn w-full sm:w-auto">
                 Request a Custom Quote
               </a>
-              <a href="#offerings" className="btn btn--quiet">
+              <a href="#offerings" className="btn btn--quiet w-full sm:w-auto">
                 Compare Services
               </a>
             </div>
@@ -193,7 +193,7 @@ export default function ServicesPage() {
             {offerings.map((offering) => (
               <article
                 key={offering.index}
-                className="grid gap-8 rounded-[4px] border border-line bg-background p-7 sm:p-9 lg:grid-cols-12"
+                className="grid gap-7 rounded-[4px] border border-line bg-background p-5 sm:gap-8 sm:p-9 lg:grid-cols-12"
               >
                 <div className="flex flex-col justify-between lg:col-span-5">
                   <div>
@@ -202,24 +202,24 @@ export default function ServicesPage() {
                         {offering.index} &middot; {offering.tag}
                       </span>
                     </div>
-                    <h3 className="mt-3 text-[1.625rem] leading-snug">{offering.title}</h3>
+                    <h3 className="mt-3 text-[1.5rem] leading-snug sm:text-[1.625rem]">{offering.title}</h3>
                     <p className="mt-3 font-heading text-3xl tabular-nums text-accent">{offering.price}</p>
                     <p className="mt-2 font-mono text-xs text-muted">{offering.scope}</p>
                     <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">{offering.description}</p>
                   </div>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                     {offering.primaryAction.external ? (
                       <a
                         href={offering.primaryAction.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn"
+                        className="btn w-full sm:w-auto"
                       >
                         {offering.primaryAction.label}
                       </a>
                     ) : (
-                      <a href={offering.primaryAction.href} className="btn">
+                      <a href={offering.primaryAction.href} className="btn w-full sm:w-auto">
                         {offering.primaryAction.label}
                       </a>
                     )}
@@ -227,7 +227,7 @@ export default function ServicesPage() {
                     {offering.secondaryAction ? (
                       <Link
                         href={offering.secondaryAction.href}
-                        className="link inline-flex min-h-11 items-center text-sm"
+                        className="link inline-flex min-h-11 items-center justify-center text-sm sm:justify-start"
                       >
                         {offering.secondaryAction.label} &rarr;
                       </Link>

@@ -96,11 +96,11 @@ export default function HomePage() {
               <strong className="font-medium text-foreground">Mirel</strong> and engineers bespoke Shopify storefronts
               across Mirel, any existing Shopify theme, or custom ground-up architectures.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href="/themes/mirel" className="btn">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-4">
+              <Link href="/themes/mirel" className="btn w-full sm:w-auto">
                 Explore Mirel v{site.version}
               </Link>
-              <Link href="/services" className="link inline-flex min-h-11 items-center text-[0.9375rem]">
+              <Link href="/services" className="link inline-flex min-h-11 items-center justify-center text-[0.9375rem] sm:justify-start">
                 Custom Shopify services &rarr;
               </Link>
             </div>
@@ -108,9 +108,9 @@ export default function HomePage() {
 
           <dl className="self-end border-b border-line lg:col-span-4">
             {studioSpecs.map(([term, value]) => (
-              <div key={term} className="flex items-baseline justify-between gap-6 border-t border-line py-3">
-                <dt className="eyebrow">{term}</dt>
-                <dd className="text-right font-mono text-[0.8125rem] tabular-nums text-foreground">{value}</dd>
+              <div key={term} className="flex items-baseline justify-between gap-4 border-t border-line py-3">
+                <dt className="eyebrow shrink-0">{term}</dt>
+                <dd className="min-w-0 text-right font-mono text-[0.8125rem] tabular-nums text-foreground">{value}</dd>
               </div>
             ))}
           </dl>
@@ -232,11 +232,11 @@ export default function HomePage() {
                   </a>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  <Link href="/themes/mirel" className="btn">
+                <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                  <Link href="/themes/mirel" className="btn w-full sm:w-auto">
                     Explore Mirel &amp; Pricing
                   </Link>
-                  <CopyPasswordButton password={DEMO_STORE_PASSWORD} variant="quiet" />
+                  <CopyPasswordButton password={DEMO_STORE_PASSWORD} variant="quiet" className="w-full sm:w-auto" />
                 </div>
               </div>
             </div>

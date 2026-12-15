@@ -118,8 +118,8 @@ export default function MirelThemePage() {
 
       {/* ------------------------------------------------------------------------------------------ breadcrumb */}
       <div className="border-b border-line bg-surface/60">
-        <div className="page-width flex flex-wrap items-center justify-between gap-4 py-3 text-xs">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[0.75rem] text-muted">
+        <div className="page-width flex flex-col gap-2 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[0.75rem] text-muted">
             <Link href="/" className="hover:text-foreground">
               {site.name}
             </Link>
@@ -131,17 +131,17 @@ export default function MirelThemePage() {
             </span>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
-            <a href="#live-demo" className="hover:text-foreground">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-5 overflow-x-auto font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted">
+            <a href="#live-demo" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Live Demo ({DEMO_STORE_PASSWORD})
             </a>
-            <a href="#pricing" className="hover:text-foreground">
+            <a href="#pricing" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Pricing
             </a>
-            <Link href="/docs" className="hover:text-foreground">
+            <Link href="/docs" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Documentation
             </Link>
-            <Link href="/support" className="hover:text-foreground">
+            <Link href="/support" className="shrink-0 whitespace-nowrap hover:text-foreground">
               Support
             </Link>
           </div>
@@ -149,31 +149,31 @@ export default function MirelThemePage() {
       </div>
 
       {/* ------------------------------------------------------------------------------------------ hero */}
-      <section className="page-width pb-[var(--section)] pt-12 md:pt-16" aria-labelledby="mirel-hero-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+      <section className="page-width pb-[var(--section)] pt-10 md:pt-16" aria-labelledby="mirel-hero-title">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
             <p className="eyebrow">
               {site.name} &middot; Shopify Online Store 2.0 &middot; Skincare &amp; Beauty
             </p>
             <h1
               id="mirel-hero-title"
-              className="mt-5 max-w-[15ch] text-[clamp(2.5rem,1.4rem+4.5vw,5.25rem)] leading-[1.04]"
+              className="mt-5 max-w-[15ch] text-[clamp(2.35rem,1.4rem+4.5vw,5.25rem)] leading-[1.04]"
             >
               Editorial restraint for <em className="italic">skincare</em> brands.
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:mt-7 md:text-lg">
               Mirel v{site.version} is an editorial laboratory theme for Shopify Online Store 2.0. It pairs four WCAG
               2.1 AA color schemes, Playfair Display and Inter typography, and interactive skincare sections with clean
               merchant fallbacks on every template.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a href="#pricing" className="btn">
+            <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <a href="#pricing" className="btn w-full sm:w-auto">
                 Buy Mirel &mdash; €{site.pricing.license}
               </a>
-              <a href="#live-demo" className="btn btn--quiet">
+              <a href="#live-demo" className="btn btn--quiet w-full sm:w-auto">
                 Preview Live Demo
               </a>
-              <Link href="/docs" className="link inline-flex min-h-11 items-center px-2 text-[0.9375rem]">
+              <Link href="/docs" className="link inline-flex min-h-11 items-center justify-center px-2 text-[0.9375rem] sm:justify-start">
                 Read documentation
               </Link>
             </div>
@@ -181,9 +181,9 @@ export default function MirelThemePage() {
 
           <dl className="self-end border-b border-line lg:col-span-4">
             {spec.map(([term, value]) => (
-              <div key={term} className="flex items-baseline justify-between gap-6 border-t border-line py-3">
-                <dt className="eyebrow">{term}</dt>
-                <dd className="text-right font-mono text-[0.8125rem] tabular-nums text-foreground">{value}</dd>
+              <div key={term} className="flex items-baseline justify-between gap-4 border-t border-line py-3">
+                <dt className="eyebrow shrink-0">{term}</dt>
+                <dd className="min-w-0 text-right font-mono text-[0.8125rem] tabular-nums text-foreground">{value}</dd>
               </div>
             ))}
           </dl>
@@ -378,9 +378,9 @@ export default function MirelThemePage() {
             </div>
           </div>
 
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-3">
             {/* Tier 1: Theme License */}
-            <article className="flex flex-col justify-between rounded-[4px] border border-line bg-background p-7 sm:p-8">
+            <article className="flex flex-col justify-between rounded-[4px] border border-line bg-background p-5 sm:p-8">
               <div>
                 <p className="eyebrow">Tier 01 &middot; One-Time Payment</p>
                 <h3 className="mt-3 text-2xl">Mirel Theme License</h3>
@@ -431,7 +431,7 @@ export default function MirelThemePage() {
             </article>
 
             {/* Tier 2: Theme + Guided Store Setup (Highlighted in Salvia accent border/header) */}
-            <article className="flex flex-col justify-between rounded-[4px] border border-accent bg-background p-7 sm:p-8">
+            <article className="flex flex-col justify-between rounded-[4px] border border-accent bg-background p-5 sm:p-8">
               <div>
                 <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-accent">
                   Tier 02 &middot; Most Popular &middot; Fast Launch
@@ -488,7 +488,7 @@ export default function MirelThemePage() {
             </article>
 
             {/* Tier 3: Custom Store Development */}
-            <article className="flex flex-col justify-between rounded-[4px] border border-line bg-dark-background p-7 text-dark-foreground sm:p-8">
+            <article className="flex flex-col justify-between rounded-[4px] border border-line bg-dark-background p-5 text-dark-foreground sm:p-8">
               <div>
                 <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-dark-muted">
                   Tier 03 &middot; Bespoke Agency Build
