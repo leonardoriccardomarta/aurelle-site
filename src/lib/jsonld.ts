@@ -19,6 +19,7 @@ export function getStudioGraphJsonLd() {
         "@id": `${site.url}/#organization`,
         name: site.name,
         url: site.url,
+        logo: `${site.url}/icon.svg`,
         email: site.supportEmail,
         description:
           "Aurelle Studio is a boutique Shopify Theme Studio and Custom Ecommerce Agency crafting WCAG 2.1 AA compliant Online Store 2.0 themes like Mirel and bespoke Shopify storefronts across any theme or custom architecture.",
@@ -78,12 +79,57 @@ export function getStudioGraphJsonLd() {
   });
 }
 
+const DIGITAL_COUNTRIES = ["IT", "DE", "FR", "ES", "NL", "BE", "AT", "GB", "US"];
+
+const digitalReturnPolicy = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: DIGITAL_COUNTRIES,
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  merchantReturnLink: `${site.url}/privacy`,
+};
+
+function createDigitalShippingDetails(maxHandlingDays: number) {
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: "0.00",
+      currency: site.pricing.currency,
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: DIGITAL_COUNTRIES,
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: maxHandlingDays,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: 0,
+        unitCode: "DAY",
+      },
+    },
+  };
+}
+
 export function getMirelProductJsonLd(sectionCount: number) {
   return serializeJsonLd({
     "@context": "https://schema.org",
     "@type": ["SoftwareApplication", "Product"],
     name: `${site.theme} — Editorial Shopify OS 2.0 Theme`,
     alternateName: "Mirel Shopify Theme",
+    sku: "MIREL-OS2-V1",
+    image: [
+      `${site.url}/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2__eb626d88.png`,
+      `${site.url}/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2___1__64e63e06.png`,
+      `${site.url}/assets/aistudio/lumea-lab-g8xcv303.myshopify.com__pb_0_Martello2___2__2dc880f9.png`,
+    ],
     description: `Mirel v${site.version} is an editorial Shopify Online Store 2.0 theme for luxury skincare and cosmetic brands by Aurelle Studio. Features 4 WCAG 2.1 AA color schemes, ${sectionCount} modular sections, interactive skin-goal matcher, ingredient spotlight, texture layering, INCI metafields, and instant lightbox.`,
     softwareVersion: site.version,
     applicationCategory: "BusinessApplication",
@@ -102,22 +148,32 @@ export function getMirelProductJsonLd(sectionCount: number) {
       {
         "@type": "Offer",
         name: "Mirel Theme License",
+        sku: "MIREL-OS2-LICENSE",
         description:
           "One-time commercial license for 1 Shopify store. Includes Mirel v1.0.0 .zip package, full OS 2.0 preset, lifetime v1.x updates, full online documentation, and standard email support.",
         price: "79.00",
         priceCurrency: site.pricing.currency,
+        priceValidUntil: "2027-12-31",
+        itemCondition: "https://schema.org/NewCondition",
         availability: "https://schema.org/InStock",
         url: `${site.url}/themes/mirel#pricing`,
+        shippingDetails: createDigitalShippingDetails(0),
+        hasMerchantReturnPolicy: digitalReturnPolicy,
       },
       {
         "@type": "Offer",
         name: "Mirel + Guided Store Setup",
+        sku: "MIREL-OS2-SETUP",
         description:
           "Includes Mirel Theme License plus complete installation on your Shopify store, brand logo, color scheme and typography setup, navigation and mega-menu configuration, INCI and routine metafields setup, and priority email support.",
         price: "199.00",
         priceCurrency: site.pricing.currency,
+        priceValidUntil: "2027-12-31",
+        itemCondition: "https://schema.org/NewCondition",
         availability: "https://schema.org/InStock",
         url: `${site.url}/themes/mirel#pricing`,
+        shippingDetails: createDigitalShippingDetails(1),
+        hasMerchantReturnPolicy: digitalReturnPolicy,
       },
     ],
   });
